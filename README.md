@@ -2,8 +2,7 @@
 
 Archivos del post *ELB for Envoy: ¿por fin un ingress administrado para EKS que no te obliga a renunciar a Envoy?*
 
-Placeholders: cuenta `111122223333`, `my-cluster`, `my-proxy-role`. Los nombres DNS e IPs en `lab-output.jsonl` son del proxy del lab, que ya no existe.
-
+ 
 ## Carpetas
 
 | Carpeta | Sección del post | Contenido | ¿Probado? |
@@ -32,14 +31,4 @@ aws cloudformation delete-stack --stack-name elb-envoy-lab
 
 Duración: unos 8 minutos con el proxy vivo. Costo: menos de $0.10 USD.
 
-## Versiones
-
-| Componente | Versión |
-|---|---|
-| ELB for Envoy, `proxyVersion` | 1.40 (la única disponible) |
-| API `elb-proxy` | 2026-11-20 |
-| boto3 / botocore | 1.44.23 |
-| Envoy para validar en local | `envoyproxy/envoy:v1.40-latest` |
-| Región | us-east-1 |
-| Remote infra provider (sin probar) | v1.0.0, API `v1alpha1` |
-| Envoy Gateway (sin probar) | v1.10 |
+ 
