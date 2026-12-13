@@ -1,0 +1,26 @@
+# Section "Lab en EKS: los manifests de la documentación". NOT TESTED in the lab.
+# Source: aws/elb-envoy-remote-infra-provider, docs getting_started.md / installation.md
+# (Apache-2.0), controller v1.0.0. Check the current docs before applying.
+#
+# One proxy per Gateway that has one of these attached.
+# Defaults to watch: without ipConfiguration the proxy is INTERNAL; without
+# vpcConfiguration.subnets, subnets come from the kubernetes.io/role/elb tag;
+# the default security group allows 0.0.0.0/0 on listener ports unless
+# spec.ingressCidrs is set. roleArn's trust policy must allow
+# elasticloadbalancing.amazonaws.com.
+apiVersion: gateway.elbproxy.aws/v1alpha1
+kind: ELBProxyConfiguration
+metadata:
+  name: echo-proxy
+  namespace: echo
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: echo-gateway
+  roleArn: ${PROXY_ROLE_ARN}
+  networkConfiguration:
+    ipConfiguration:
+      ipAddressingConfiguration:
+        ipv4Addressability: internet-facing
+        ipv6Addressability: "off"

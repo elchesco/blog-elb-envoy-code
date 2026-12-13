@@ -1,0 +1,27 @@
+# Section "Lab en EKS: los manifests de la documentación". NOT TESTED in the lab.
+# Source: aws/elb-envoy-remote-infra-provider, docs getting_started.md / installation.md
+# (Apache-2.0), controller v1.0.0. Check the current docs before applying.
+#
+# Access logs off: a file access logger is rejected by ELB for Envoy.
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: EnvoyProxy
+metadata:
+  name: elb-proxy
+  namespace: envoy-gateway-system
+spec:
+  ipFamily: IPv4
+  telemetry:
+    accessLog:
+      disable: true
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: GatewayClass
+metadata:
+  name: elb-proxy-aws
+spec:
+  controllerName: gateway.envoyproxy.io/gatewayclass-controller
+  parametersRef:
+    group: gateway.envoyproxy.io
+    kind: EnvoyProxy
+    name: elb-proxy
+    namespace: envoy-gateway-system

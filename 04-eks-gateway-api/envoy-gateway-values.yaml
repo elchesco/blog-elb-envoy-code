@@ -1,0 +1,25 @@
+# Section "Lab en EKS: los manifests de la documentación". NOT TESTED in the lab.
+# Source: aws/elb-envoy-remote-infra-provider, docs getting_started.md / installation.md
+# (Apache-2.0), controller v1.0.0. Check the current docs before applying.
+#
+# Helm values for Envoy Gateway v1.10 with the remote infrastructure provider.
+# Leader election MUST be off: each provider sidecar runs its own.
+config:
+  envoyGateway:
+    gateway:
+      controllerName: gateway.envoyproxy.io/gatewayclass-controller
+    provider:
+      type: Custom
+      custom:
+        resource:
+          type: Kubernetes
+          kubernetes:
+            leaderElection:
+              disable: true
+        infrastructure:
+          type: Remote
+          remote:
+            service:
+              unix:
+                # Must match the sidecar's --server-socket-path.
+                path: /var/run/elb-envoy-remote-infra-provider/server.sock

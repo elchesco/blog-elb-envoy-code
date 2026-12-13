@@ -1,0 +1,36 @@
+# Section "Lab en EKS: los manifests de la documentación". NOT TESTED in the lab.
+# Source: aws/elb-envoy-remote-infra-provider, docs getting_started.md / installation.md
+# (Apache-2.0), controller v1.0.0. Check the current docs before applying.
+#
+# Plain Gateway API: nothing AWS-specific here.
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: echo-gateway
+  namespace: echo
+spec:
+  gatewayClassName: elb-proxy-aws
+  listeners:
+    - name: http
+      protocol: HTTP
+      port: 80
+      allowedRoutes:
+        namespaces:
+          from: Same
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: echo
+  namespace: echo
+spec:
+  parentRefs:
+    - name: echo-gateway
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+      backendRefs:
+        - name: echo
+          port: 8080
